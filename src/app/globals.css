@@ -3,25 +3,56 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --sage-50: #f4f6f2;
+  --sage-100: #e4e9de;
+  --sage-200: #c9d4be;
+  --sage-300: #a8b89a;
+  --sage-400: #8b9a7d;
+  --sage-500: #6b7f5e;
+  --sage-600: #546548;
+  --sage-700: #43503a;
+  --sage-800: #384231;
+  --sage-900: #2f372b;
+  --cream: #f5f0e8;
+  --beige: #e8dfd0;
+  --warm-brown: #5c4a3a;
+  --background: #faf8f4;
+  --foreground: #2c2c2c;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-sage-600 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-sage-700 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:ring-offset-2 disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border-2 border-sage-600 bg-transparent px-6 py-2.5 text-sm font-medium text-sage-700 transition-colors hover:bg-sage-50 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:ring-offset-2;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full px-4 py-2 text-sm font-medium text-sage-700 transition-colors hover:bg-sage-100;
+  }
+
+  .card {
+    @apply rounded-2xl bg-white shadow-sm border border-sage-100;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-sage-200 bg-white px-4 py-2.5 text-sm text-foreground placeholder:text-sage-400 focus:border-sage-400 focus:outline-none focus:ring-2 focus:ring-sage-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-sage-700 mb-1.5;
   }
 }
