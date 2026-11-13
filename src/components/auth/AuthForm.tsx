@@ -16,6 +16,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(false);
   const [supabase, setSupabase] = useState<SupabaseClient | null>(null);
   const configError = getSupabaseConfigError();
@@ -29,11 +30,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
     e.preventDefault();
     if (!supabase) return;
     setError('');
+    setSuccess('');
     setLoading(true);
 
     try {
       if (mode === 'signup') {
-        const { error } = await supabase.auth.signUp({
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
@@ -41,6 +43,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
           },
         });
         if (error) throw error;
+
+        if (!data.session) {
+          setSuccess(
+            'Account created. Check your email and click the confirmation link, then come back to log in.'
+          );
+          return;
+        }
+
         router.push('/dashboard');
       } else {
         const { error } = await supabase.auth.signInWithPassword({
@@ -56,6 +66,14 @@ export default function AuthForm({ mode }: AuthFormProps) {
       if (message.toLowerCase().includes('failed to fetch')) {
         setError(
           'Cannot reach Supabase. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local, then restart the dev server.'
+        );
+      } else if (message.toLowerCase().includes('email not confirmed')) {
+        setError(
+          'Please confirm your email first. Check your inbox for the confirmation link, then try logging in again.'
+        );
+      } else if (message.toLowerCase().includes('invalid login credentials')) {
+        setError(
+          'Invalid email or password. If you just signed up, confirm your email first. Otherwise use Sign up to create an account.'
         );
       } else {
         setError(message);
@@ -124,6 +142,10 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
         {error && (
           <p className="text-red-600 text-sm bg-red-50 p-3 rounded-lg">{error}</p>
+        )}
+
+        {success && (
+          <p className="text-green-700 text-sm bg-green-50 border border-green-200 p-3 rounded-lg">{success}</p>
         )}
 
         <button type="submit" disabled={loading || !!configError} className="btn-primary w-full py-3">

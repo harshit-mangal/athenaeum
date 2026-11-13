@@ -39,3 +39,18 @@ export function getBookCoverUrl(images?: { image_url: string; sort_order: number
   const sorted = [...images].sort((a, b) => a.sort_order - b.sort_order);
   return sorted[0].image_url;
 }
+
+export function getUserDisplayName(
+  metadata?: Record<string, unknown> | null,
+  email?: string | null
+): string {
+  const name = metadata?.name ?? metadata?.full_name;
+  if (typeof name === 'string' && name.trim()) return name.trim();
+  if (email) return email.split('@')[0];
+  return 'User';
+}
+
+export function getUserAvatarUrl(metadata?: Record<string, unknown> | null): string | null {
+  const url = metadata?.avatar_url ?? metadata?.picture;
+  return typeof url === 'string' ? url : null;
+}

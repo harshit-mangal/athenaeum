@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "test": "tsx tests/production-readiness.test.ts",
     "seed": "npx tsx supabase/seed.ts"
   },
   "dependencies": {
@@ -15,7 +16,8 @@
     "lucide-react": "^1.23.0",
     "next": "14.2.35",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",

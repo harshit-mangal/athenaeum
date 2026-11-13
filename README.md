@@ -71,6 +71,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+### 6. Instant sign-up (recommended)
+
+For a smoother experience without email confirmation:
+
+1. Supabase Dashboard → **Authentication** → **Providers** → **Email**
+2. Turn **OFF** “Confirm email”
+3. Save
+
+New users can sign up and log in immediately with email and password.
+
 ## Deploy to Vercel
 
 1. Push to GitHub

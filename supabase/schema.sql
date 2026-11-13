@@ -92,11 +92,19 @@ CREATE INDEX idx_messages_created ON public.messages(created_at);
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO public.users (id, name, email)
+  INSERT INTO public.users (id, name, email, avatar_url)
   VALUES (
     NEW.id,
-    COALESCE(NEW.raw_user_meta_data->>'name', split_part(NEW.email, '@', 1)),
-    NEW.email
+    COALESCE(
+      NEW.raw_user_meta_data->>'name',
+      NEW.raw_user_meta_data->>'full_name',
+      split_part(NEW.email, '@', 1)
+    ),
+    NEW.email,
+    COALESCE(
+      NEW.raw_user_meta_data->>'avatar_url',
+      NEW.raw_user_meta_data->>'picture'
+    )
   );
   RETURN NEW;
 END;
@@ -117,6 +125,9 @@ ALTER TABLE public.messages ENABLE ROW LEVEL SECURITY;
 -- Users policies
 CREATE POLICY "Users are viewable by everyone"
   ON public.users FOR SELECT USING (true);
+
+CREATE POLICY "Users can insert own profile"
+  ON public.users FOR INSERT WITH CHECK (auth.uid() = id);
 
 CREATE POLICY "Users can update own profile"
   ON public.users FOR UPDATE USING (auth.uid() = id);
